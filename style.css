@@ -1271,3 +1271,17 @@ h1,
   font-size: 2rem;
   font-weight: 400
 }
+/* رنگ بهتر روی موبایل */
+:root{--ang:0deg}
+body{background-attachment:scroll;background-image:none}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(70vmax 55vmax at 100% 0%,rgba(124,58,237,.55),transparent 70%),
+    radial-gradient(60vmax 50vmax at 0% 45%,rgba(168,85,247,.32),transparent 70%),
+    radial-gradient(60vmax 50vmax at 100% 100%,rgba(245,158,11,.18),transparent 70%)}
+.orb{opacity:.75}
+
+@supports not (background:color-mix(in srgb,red 50%,blue)){
+  .bub{background:rgba(124,58,237,.2);border-color:rgba(196,181,253,.5)}
+  .face{background:linear-gradient(160deg,#2a1d5c,#0b0918 85%)}
+}
