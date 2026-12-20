@@ -1,0 +1,1273 @@
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("Vazirmatn.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap
+}
+
+@font-face {
+  font-family: "Lalezar";
+  src: url("Lalezar.woff2") format("woff2");
+  font-display: swap
+}
+
+@font-face {
+  font-family: "Aref Ruqaa";
+  src: url("ArefRuqaa.woff2") format("woff2");
+  font-display: swap
+}
+
+@font-face {
+  font-family: "Reem Kufi";
+  src: url("ReemKufi.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap
+}
+
+@font-face {
+  font-family: "Courier New";
+  src: url("JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap
+}
+
+Sepehr,
+[12/19/2026 11:42 AM] @property --ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg
+}
+
+:root {
+  --bg: #07060f;
+  --ink: #f3f0ff;
+  --mut: #a9a3c9;
+  --bd: rgba(255, 255, 255, .14);
+  --glass: rgba(255, 255, 255, .06);
+  --pink: #ff2e93;
+  --vio: #7c3aed;
+  --cyan: #22d3ee;
+  --lime: #b6ff3b;
+  --org: #ff8a00;
+  --yel: #ffe14d;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box
+}
+
+html {
+  scroll-behavior: smooth
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  line-height: 1.9;
+  overflow-x: hidden;
+  background: var(--bg);
+  background-image:
+    radial-gradient(60rem 40rem at 90% -10%, rgba(124, 58, 237, .38), transparent 60%),
+    radial-gradient(50rem 40rem at -10% 35%, rgba(255, 46, 147, .26), transparent 60%),
+    radial-gradient(50rem 40rem at 85% 85%, rgba(34, 211, 238, .2), transparent 60%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none
+}
+
+section {
+  padding: 4.5rem 0
+}
+
+.wrap {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto
+}
+
+/* progress + nav */
+.progress {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 4px;
+  z-index: 60;
+  transform-origin: right;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--pink), var(--org), var(--yel), var(--lime), var(--cyan), var(--vio))
+}
+
+.nav {
+  position: fixed;
+  top: .8rem;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 50;
+  display: flex;
+  gap: .2rem;
+  padding: .3rem;
+  max-width: calc(100% - 1rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: rgba(20, 16, 40, .6);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--bd);
+  border-radius: 99px
+}
+
+.nav a {
+  padding: .1rem .85rem;
+  border-radius: 99px;
+  font-size: .88rem;
+  color: var(--mut);
+  white-space: nowrap;
+  transition: .3s
+}
+
+.nav a:hover {
+  color: #000;
+  background: linear-gradient(90deg, var(--yel), var(--lime), var(--cyan))
+}
+
+/* rainbow text (با رنگ جایگزین برای مرورگرهای قدیمی) */
+.rb {
+  color: var(--yel)
+}
+
+@supports ((-webkit-background-clip:text) or (background-clip:text)) {
+  .rb {
+    background: linear-gradient(90deg, var(--pink), var(--org), var(--yel), var(--lime), var(--cyan), var(--vio), var(--pink));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: flow 6s linear infinite;
+  }
+}
+
+@keyframes flow {
+  to {
+    background-position: -300% 0
+  }
+}
+
+/* hero */
+.hero {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 6rem 0 3rem;
+  position: relative;
+  overflow: hidden
+}
+
+.ghost {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  translate: 0 -50%;
+  text-align: center;
+  direction: ltr;
+  pointer-events: none;
+  font: 900 clamp(9rem, 30vw, 26rem)/1 "Courier New", monospace;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, .08);
+  animation: drift 12s ease-in-out infinite alternate
+}
+
+@keyframes drift {
+  to {
+    translate: 0 -45%
+  }
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .5;
+  animation: float 11s ease-in-out infinite alternate
+}
+
+.orb.a {
+  width: 320px;
+  height: 320px;
+  background: var(--vio);
+  top: 5%;
+  right: -5%
+}
+
+.orb.b {
+  width: 260px;
+  height: 260px;
+  background: var(--pink);
+  bottom: 5%;
+  left: -5%;
+  animation-delay: -4s
+}
+
+.orb.c {
+  width: 200px;
+  height: 200px;
+  background: var(--cyan);
+  top: 45%;
+  left: 40%;
+  animation-delay: -8s;
+  opacity: .3
+}
+
+@keyframes float {
+  to {
+    translate: 50px -40px;
+    scale: 1.2
+  }
+}
+
+.hero-in {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 2rem;
+  align-items: center;
+  position: relative
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .1rem 1rem;
+  border-radius: 99px;
+  background: var(--glass);
+  border: 1px solid var(--bd);
+  font-size: .9rem;
+  color: var(--mut)
+}
+
+Sepehr,
+[12/19/2026 11:42 AM] .chip i {
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  background: var(--lime);
+  animation: pulse 2s infinite
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--lime)
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 .7rem transparent
+  }
+}
+
+h1 {
+  font-size: clamp(2.3rem, 6.5vw, 4.6rem);
+  line-height: 1.3;
+  font-weight: 900;
+  margin: 1rem 0
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--yel);
+  text-shadow: 0 0 30px rgba(255, 225, 77, .6)
+}
+
+.hero p {
+  color: var(--mut);
+  max-width: 34rem;
+  margin: 0 0 1.8rem
+}
+
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem
+}
+
+.btn {
+  padding: .6rem 1.7rem;
+  border-radius: 16px;
+  font-weight: 700;
+  background: var(--glass);
+  border: 1px solid var(--bd);
+  transition: transform .3s, box-shadow .3s
+}
+
+.btn.main {
+  color: #000;
+  border: 0;
+  background: linear-gradient(90deg, var(--pink), var(--org), var(--yel));
+  box-shadow: 0 12px 35px -10px var(--pink)
+}
+
+.btn:hover {
+  transform: translateY(-5px) rotate(-1.5deg)
+}
+
+/* orbit */
+.orbit {
+  position: relative;
+  width: min(420px, 80vw);
+  aspect-ratio: 1;
+  margin: auto;
+  display: grid;
+  place-items: center
+}
+
+.core {
+  width: 30%;
+  aspect-ratio: 1;
+  padding: 4px;
+  border-radius: 50%;
+  animation: ang 4s linear infinite;
+  background: conic-gradient(from var(--ang), var(--pink), var(--yel), var(--lime), var(--cyan), var(--vio), var(--pink));
+  box-shadow: 0 0 60px -5px var(--vio)
+}
+
+.core b {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0c0a1a;
+  font: 900 1.8rem "Courier New", monospace;
+  direction: ltr
+}
+
+@keyframes ang {
+  to {
+    --ang: 360deg
+  }
+}
+
+.ring {
+  position: absolute;
+  border: 1px dashed rgba(255, 255, 255, .22);
+  border-radius: 50%;
+  animation: spin var(--t) linear infinite
+}
+
+.r1 {
+  inset: 0;
+  --t: 20s
+}
+
+.r2 {
+  inset: 16%;
+  --t: 13s;
+  animation-direction: reverse
+}
+
+.r3 {
+  inset: 31%;
+  --t: 8s
+}
+
+.ring span {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 0 .8rem;
+  border-radius: 99px;
+  background: var(--c);
+  color: #06050f;
+  font: 900 .8rem/1.8 "Courier New", monospace;
+  box-shadow: 0 0 22px var(--c);
+  animation: spin var(--t) linear infinite reverse
+}
+
+.r2 span {
+  animation-direction: normal
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg
+  }
+}
+
+/* 3D cylinder */
+.stack {
+  padding: 2rem 0
+}
+
+.scene {
+  height: 270px;
+  perspective: 900px;
+  display: grid;
+  place-items: center;
+  overflow: hidden
+}
+
+.cyl {
+  --r: 250px;
+  position: relative;
+  width: 130px;
+  height: 170px;
+  transform-style: preserve-3d;
+  animation: turn 22s linear infinite
+}
+
+.scene:hover .cyl {
+  animation-play-state: paused
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: .2rem;
+  text-align: center;
+  direction: ltr;
+  font-weight: 900;
+  border-radius: 22px;
+  border: 1px solid var(--c);
+  box-shadow: 0 0 30px -6px var(--c);
+  transform: rotateY(calc(var(--i)*60deg)) translateZ(var(--r));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 55%, #0b0918), #0b0918 85%)
+}
+
+.face b {
+  font: 900 2.4rem "Courier New", monospace;
+  color: var(--c);
+  text-shadow: 0 0 18px var(--c)
+}
+
+@keyframes turn {
+  from {
+    transform: rotateX(-10deg) rotateY(0)
+  }
+
+  to {
+    transform: rotateX(-10deg) rotateY(-360deg)
+  }
+}
+
+/* headings */
+.sec-h {
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.3;
+  margin: 0 0 2rem
+}
+
+.sec-h small {
+  display: block;
+  font: 700 .85rem "Courier New", monospace;
+  color: var(--cyan);
+  letter-spacing: .25em;
+  direction: ltr;
+  text-align: right
+}
+
+/* about */
+.about {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 2.2rem;
+  align-items: center
+}
+
+.id {
+  width: min(340px, 100%);
+  margin: auto;
+  padding: 3px;
+  border-radius: 30px;
+  rotate: -4deg;
+  transition: rotate .5s;
+  animation: ang 5s linear infinite;
+  background: conic-gradient(from var(--ang), var(--pink), var(--yel), var(--lime), var(--cyan), var(--vio), var(--pink))
+}
+
+.id:hover {
+  rotate: 0deg
+}
+
+.id-in {
+  padding: 2rem 1.5rem 1.5rem;
+  border-radius: 27px;
+  text-align: center;
+  background: linear-gradient(160deg, #1a1436, #0b0918)
+}
+
+.av {
+  width: 120px;
+  aspect-ratio: 1;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 900 3.6rem/1 "Vazirmatn", sans-serif;
+  color: #06050f;
+  background: linear-gradient(135deg, var(--yel), var(--pink), var(--vio));
+  box-shadow: 0 0 50px -5px var(--pink)
+}
+
+.id-in h3 {
+  margin: 0;
+  font-size: 1.6rem
+}
+
+Sepehr,
+[12/19/2026 11:42 AM] .role {
+  margin: 0 0 1rem;
+  direction: ltr;
+  color: var(--cyan);
+  font: 700 .9rem "Courier New", monospace
+}
+
+.bar {
+  height: 38px;
+  border-radius: 6px;
+  opacity: .85;
+  background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 5px, #fff 5px 6px, transparent 6px 10px, #fff 10px 13px, transparent 13px 16px)
+}
+
+.id-in small {
+  display: block;
+  margin-top: .5rem;
+  direction: ltr;
+  letter-spacing: .2em;
+  color: var(--mut);
+  font-family: "Courier New", monospace
+}
+
+.story {
+  display: grid;
+  gap: 1rem
+}
+
+.bub {
+  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  padding: 1rem 1.3rem;
+  border-radius: 24px 24px 6px 24px;
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 60%, transparent)
+}
+
+.bub:nth-child(even) {
+  border-radius: 24px 24px 24px 6px;
+  margin-inline-start: auto
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem
+}
+
+.pills span {
+  padding: .2rem 1.1rem;
+  border-radius: 99px;
+  border: 1px solid var(--c);
+  color: var(--c);
+  box-shadow: 0 0 22px -8px var(--c)
+}
+
+.pills b {
+  font-size: 1.3rem
+}
+
+/* skills equalizer */
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: .6rem;
+  padding: 1.5rem 1.2rem 1rem;
+  border-radius: 28px;
+  border: 1px solid var(--bd);
+  background: repeating-linear-gradient(to top, rgba(255, 255, 255, .07) 0 1px, transparent 1px 65px), var(--glass)
+}
+
+.col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem
+}
+
+.col em {
+  font: 700 .8rem "Courier New", monospace;
+  font-style: normal;
+  color: var(--c)
+}
+
+.col i {
+  width: 100%;
+  max-width: 46px;
+  height: calc(var(--v)*2.6px);
+  border-radius: 8px;
+  background: repeating-linear-gradient(to top, var(--c) 0 10px, transparent 10px 14px);
+  filter: drop-shadow(0 0 10px var(--c));
+  animation: rise 1.6s cubic-bezier(.2, .8, .2, 1) both
+}
+
+.col span {
+  direction: ltr;
+  font: 700 .72rem "Courier New", monospace;
+  color: var(--mut)
+}
+
+@keyframes rise {
+  from {
+    clip-path: inset(100% 0 0 0)
+  }
+
+  to {
+    clip-path: inset(0)
+  }
+}
+
+/* timeline */
+.tl {
+  position: relative;
+  padding-right: 2.4rem
+}
+
+.tl::before {
+  content: "";
+  position: absolute;
+  right: 1.1rem;
+  top: .5rem;
+  bottom: .5rem;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(var(--pink), var(--yel), var(--lime), var(--cyan), var(--vio))
+}
+
+.job {
+  position: relative;
+  margin-bottom: 1.2rem;
+  padding: 1.2rem 1.5rem;
+  border-radius: 24px;
+  background: var(--glass);
+  border: 1px solid var(--bd);
+  border-right: 5px solid var(--c);
+  transition: transform .3s, box-shadow .3s
+}
+
+.job:hover {
+  transform: translateX(-10px);
+  box-shadow: 0 20px 50px -25px var(--c)
+}
+
+.job::before {
+  content: "";
+  position: absolute;
+  top: 1.4rem;
+  right: calc(-2rem + 2px);
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 4px solid var(--c);
+  box-shadow: 0 0 20px var(--c)
+}
+
+.job time {
+  font: 700 .85rem "Courier New", monospace;
+  color: var(--c)
+}
+
+.job h3 {
+  margin: .1rem 0
+}
+
+.job p {
+  margin: 0;
+  color: var(--mut)
+}
+
+/* projects */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 1.6rem;
+  perspective: 1200px
+}
+
+.proj {
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--glass);
+  border: 1px solid var(--bd);
+  transition: transform .5s, box-shadow .5s
+}
+
+.proj:hover {
+  transform: rotateX(5deg) rotateY(-7deg) translateY(-12px);
+  box-shadow: 0 40px 70px -30px var(--c)
+}
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  height: 175px;
+  display: grid;
+  place-items: center;
+  direction: ltr;
+  font: 900 3.4rem "Courier New", monospace;
+  color: #fff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, .4)
+}
+
+.p1 {
+  background: radial-gradient(circle, rgba(255, 255, 255, .45) 0 3px, transparent 4px) 0 0/26px 26px, linear-gradient(135deg, var(--pink), var(--vio))
+}
+
+.p2 {
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .2) 0 10px, transparent 10px 20px), linear-gradient(135deg, var(--cyan), var(--vio))
+}
+
+.p3 {
+  background: conic-gradient(from 90deg at 30% 70%, var(--org), var(--pink), var(--yel), var(--org))
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, .55) 50%, transparent 60%);
+  translate: -120% 0;
+  transition: translate .8s
+}
+
+Sepehr,
+[12/19/2026 11:42 AM] .proj:hover .cover::after {
+  translate: 120% 0
+}
+
+.num {
+  position: absolute;
+  top: .8rem;
+  left: 1rem;
+  padding: 0 .7rem;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .45);
+  font: 700 .8rem/1.8 monospace
+}
+
+.body {
+  padding: 1.1rem 1.4rem 1.5rem
+}
+
+.body h3 {
+  margin: 0 0 .2rem
+}
+
+.body p {
+  margin: 0 0 .8rem;
+  color: var(--mut);
+  font-size: .93rem
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  direction: ltr;
+  justify-content: flex-end
+}
+
+.chips span {
+  padding: 0 .75rem;
+  border-radius: 99px;
+  font-size: .75rem;
+  border: 1px solid var(--c);
+  color: var(--c)
+}
+
+/* contact */
+.cta {
+  padding: 3px;
+  border-radius: 38px;
+  animation: ang 5s linear infinite;
+  background: conic-gradient(from var(--ang), var(--pink), var(--yel), var(--lime), var(--cyan), var(--vio), var(--pink))
+}
+
+.cta>div {
+  padding: clamp(2rem, 6vw, 4.5rem) 1.5rem;
+  border-radius: 35px;
+  background: #0b0918;
+  text-align: center
+}
+
+.cta h2 {
+  margin: 0;
+  font-size: clamp(2.2rem, 7vw, 4.4rem);
+  font-weight: 900;
+  line-height: 1.4
+}
+
+.cta p {
+  color: var(--mut);
+  margin: .3rem 0 1.6rem
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  justify-content: center
+}
+
+.links a {
+  direction: ltr;
+  padding: .4rem 1.4rem;
+  border-radius: 16px;
+  font-weight: 700;
+  color: var(--c);
+  border: 1px solid var(--c);
+  transition: .3s
+}
+
+.links a:hover {
+  background: var(--c);
+  color: #000;
+  box-shadow: 0 0 35px var(--c);
+  transform: translateY(-5px) rotate(-2deg)
+}
+
+footer {
+  text-align: center;
+  color: var(--mut);
+  padding: 2.5rem 0 3rem;
+  font-size: .85rem
+}
+
+/* scroll-driven effects (فقط مرورگرهای جدید) */
+@supports (animation-timeline:view()) {
+  .rv {
+    animation: rv linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 85%
+  }
+
+  .col i {
+    animation-timeline: view();
+    animation-range: entry 10% entry 100%
+  }
+
+  .progress {
+    animation: prog linear both;
+    animation-timeline: scroll(root)
+  }
+}
+
+@keyframes rv {
+  from {
+    opacity: 0;
+    translate: 0 70px;
+    scale: .92
+  }
+}
+
+@keyframes prog {
+  to {
+    transform: scaleX(1)
+  }
+}
+
+/* responsive */
+@media (max-width:820px) {
+
+  .hero-in,
+  .about {
+    grid-template-columns: 1fr
+  }
+
+  .orbit {
+    max-width: 320px
+  }
+}
+
+@media (max-width:480px) {
+  section {
+    padding: 3rem 0
+  }
+
+  .nav a {
+    padding: .1rem .65rem;
+    font-size: .82rem
+  }
+
+  .scene {
+    height: 290px
+  }
+
+  .cyl {
+    --r: 170px;
+    width: 105px;
+    height: 140px
+  }
+
+  .eq {
+    padding: 1.2rem .7rem .8rem;
+    gap: .35rem
+  }
+
+  .col i {
+    height: calc(var(--v)*2px)
+  }
+
+  .cover {
+    height: 140px
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important
+  }
+}
+
+.scene {
+  height: 360px;
+  perspective: 1300px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 1rem 0
+}
+
+@keyframes turn {
+  from {
+    transform: rotateX(-6deg) rotateY(0)
+  }
+
+  to {
+    transform: rotateX(-6deg) rotateY(-360deg)
+  }
+}
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 6, 15, .6);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  animation: splash-out 2.6s ease forwards
+}
+
+.splash img {
+  width: min(620px, 80vw);
+  height: auto;
+  filter: drop-shadow(0 0 40px rgba(124, 58, 237, .8));
+  animation: splash-pop .8s cubic-bezier(.2, .8, .2, 1) both
+}
+
+@keyframes splash-pop {
+  from {
+    opacity: 0;
+    scale: .85
+  }
+
+  to {
+    opacity: 1;
+    scale: 1
+  }
+}
+
+@keyframes splash-out {
+
+  0%,
+  77% {
+    opacity: 1;
+    visibility: visible
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0)
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .splash {
+    display: none
+  }
+}
+
+.banner {
+  position: relative;
+  min-height: 88svh;
+  display: grid;
+  place-items: center;
+  padding: 6rem 1rem 3rem;
+  overflow: hidden;
+  text-align: center
+}
+
+.banner::before {
+  content: "";
+  position: absolute;
+  width: min(900px, 140vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .75;
+  animation: ang 9s linear infinite;
+  background: conic-gradient(from var(--ang), transparent, rgba(124, 58, 237, .6), transparent 35%, rgba(255, 46, 147, .4), transparent 70%)
+}
+
+.banner-in {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem
+}
+
+.logo-img {
+  width: min(860px, 92vw);
+  height: auto;
+  filter: drop-shadow(0 0 40px rgba(124, 58, 237, .8));
+  animation: bob 6s ease-in-out infinite alternate
+}
+
+.bline {
+  width: min(520px, 70vw);
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--vio), var(--pink), var(--cyan), var(--vio), transparent);
+  background-size: 300% 100%;
+  animation: flow 5s linear infinite
+}
+
+.tagline {
+  margin: 0;
+  direction: ltr;
+  font: 700 .8rem "Courier New", monospace;
+  letter-spacing: .45em;
+  color: var(--mut)
+}
+
+.scroll {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--bd);
+  background: var(--glass);
+  color: var(--mut);
+  animation: bob 1.4s ease-in-out infinite alternate
+}
+
+@keyframes bob {
+  to {
+    translate: 0 -12px
+  }
+}
+
+.hero {
+  min-height: auto;
+  padding: 4rem 0 3rem
+}
+
+footer {
+  padding: 2.5rem 1rem 3rem;
+  line-height: 2
+}
+
+@media (max-width:480px) {
+  .banner {
+    min-height: 80svh
+  }
+
+  .tagline {
+    letter-spacing: .25em;
+    font-size: .7rem
+  }
+}
+
+.av {
+  display: block;
+  width: 120px;
+  height: 120px;
+  padding: 4px;
+  overflow: hidden
+}
+
+.av img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%
+}
+
+/* کنتراست و رنگ بیشتر */
+:root {
+  --ink: #fff;
+  --mut: #d9d3f7;
+  --glass: rgba(255, 255, 255, .1);
+  --bd: rgba(255, 255, 255, .28)
+}
+
+body {
+  background-image:
+    radial-gradient(60rem 40rem at 90% -10%, rgba(124, 58, 237, .6), transparent 60%),
+    radial-gradient(50rem 40rem at -10% 35%, rgba(255, 46, 147, .45), transparent 60%),
+    radial-gradient(50rem 40rem at 85% 85%, rgba(34, 211, 238, .35), transparent 60%)
+}
+
+body::before {
+  background-image: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px)
+}
+
+.nav {
+  background: rgba(20, 16, 40, .9)
+}
+
+.hero p,
+.bub,
+.job p,
+.body p,
+.cta p {
+  color: #ece8ff
+}
+
+.banner::before {
+  opacity: 1;
+  filter: blur(40px)
+}
+
+.logo-img {
+  filter: drop-shadow(0 0 22px rgba(124, 58, 237, .95)) drop-shadow(0 0 60px rgba(255, 46, 147, .55)) brightness(1.1)
+}
+
+.bline {
+  height: 4px;
+  box-shadow: 0 0 18px var(--vio)
+}
+
+.id {
+  rotate: 0deg
+}
+
+.id:hover {
+  rotate: -3deg
+}
+
+/* پالت: بنفش + کهربایی */
+:root {
+  --bg: #0c0a1a;
+  --ink: #f7f5ff;
+  --mut: #cfc8ee;
+  --vio: #7c3aed;
+  --pink: #a855f7;
+  --cyan: #c4b5fd;
+  --lime: #ddd6fe;
+  --org: #f59e0b;
+  --yel: #fcd34d;
+  --glass: rgba(255, 255, 255, .07);
+  --bd: rgba(196, 181, 253, .25);
+}
+
+body {
+  background-image:
+    radial-gradient(60rem 40rem at 90% -10%, rgba(124, 58, 237, .45), transparent 60%),
+    radial-gradient(50rem 40rem at -10% 40%, rgba(168, 85, 247, .25), transparent 60%),
+    radial-gradient(50rem 40rem at 85% 90%, rgba(245, 158, 11, .14), transparent 60%)
+}
+
+.banner::before {
+  background: conic-gradient(from var(--ang), transparent, rgba(124, 58, 237, .7), transparent 40%, rgba(245, 158, 11, .3), transparent 75%)
+}
+
+.logo-img {
+  filter: drop-shadow(0 0 24px rgba(124, 58, 237, .9)) drop-shadow(0 0 60px rgba(168, 85, 247, .5))
+}
+
+.rb {
+  background-image: linear-gradient(90deg, #c4b5fd, #a855f7, #fcd34d, #a855f7, #c4b5fd)
+}
+
+.progress {
+  background: linear-gradient(90deg, var(--vio), var(--pink), var(--yel))
+}
+
+.nav a:hover {
+  background: linear-gradient(90deg, var(--vio), var(--pink));
+  color: #fff
+}
+
+.btn.main {
+  color: #fff;
+  background: linear-gradient(90deg, var(--vio), var(--pink));
+  box-shadow: 0 12px 35px -10px var(--vio)
+}
+
+h1,
+.sec-h,
+.cta h2 {
+  font-family: "Lalezar", "Vazirmatn", sans-serif;
+  font-weight: 400;
+  font-synthesis: none
+}
+
+.nav a,
+.btn,
+.links a,
+.chip,
+.body h3,
+.job h3 {
+  font-family: "Reem Kufi", "Vazirmatn", sans-serif
+}
+
+.bub,
+.id-in h3,
+.hint {
+  font-family: "Aref Ruqaa", "Vazirmatn", serif
+}
+
+.bub {
+  font-size: 1.15rem;
+  line-height: 2
+}
+
+.id-in h3 {
+  font-size: 2rem;
+  font-weight: 400
+}
