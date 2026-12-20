@@ -243,3 +243,5 @@ body::before{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transpar
 .banner::before{opacity:1;filter:blur(40px)}
 .logo-img{filter:drop-shadow(0 0 22px rgba(124,58,237,.95)) drop-shadow(0 0 60px rgba(255,46,147,.55)) brightness(1.1)}
 .bline{height:4px;box-shadow:0 0 18px var(--vio)}
+.id{rotate:0deg}
+.id:hover{rotate:-3deg}
